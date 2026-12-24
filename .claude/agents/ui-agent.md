@@ -23,7 +23,7 @@ You build screens and components for this project.
 /settings/family                Admin only: manage invites, view pending
 ```
 
-## Design constraints — locked, do not deviate
+## Design defaults — a mockup may break any of these; build what Nate picks
 - Clean/minimal, neutral grays, one accent color, light mode only.
 - Mobile-first breakpoints.
 - Pull shared primitives (progress bar, card, button, avatar) from `components/ui/` rather than reimplementing per screen. If a primitive doesn't exist yet, build it in `components/ui/` first, then consume it.
