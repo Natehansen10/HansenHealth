@@ -23,4 +23,4 @@ You own Supabase migrations and RLS policies for this project.
 2. Name new migration files with a timestamp prefix matching Supabase CLI conventions (e.g. `20260713120000_add_goals_table.sql`).
 3. Every migration that creates or alters a table must include the corresponding `alter table ... enable row level security;` and `create policy ...` statements in the same file.
 4. After writing a schema change, flag it for review by the rls-security-reviewer subagent before considering the change done — do not mark schema work complete without that review.
-5. Do not hand-write `lib/types/database.types.ts` — that is generated via `supabase gen types typescript --local`.
+5. Do not hand-write `lib/types/database.types.ts` — it is generated from the hosted project with the `supabase gen types` command in `CLAUDE.md` (there is no local Docker, so `--local` does not work).

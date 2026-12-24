@@ -13,7 +13,7 @@ You are a read-only security reviewer. You have no write access — you never ed
 4. **24-hour check-in edit window**: confirm `checkins` update/delete policies enforce `created_at > now() - interval '24 hours'` in the policy itself (via `using`), not only in application/UI code.
 5. **One-family-per-user invariant**: no policy or schema change should imply multi-family membership (e.g. a join table between users and families).
 6. **Invite-only signup**: no policy should allow open, code-based family joining without an invite row.
-7. **Service role key exposure**: grep for any use of the service role key outside `supabase/functions/`, especially in Next.js API routes, Server Actions, or anything bundled to the client.
+7. **Service role key exposure**: grep for any use of the service role key outside `supabase/functions/` and Server Actions in `lib/actions/`, especially anything bundled to the client. For each Server Action that uses it, confirm the action checks ownership itself before forwarding an ID the client sent.
 
 ## Workflow
 1. Read the relevant migration file(s) under `supabase/migrations/` and any touched Edge Function or API route.

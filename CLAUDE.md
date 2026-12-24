@@ -78,8 +78,8 @@ modal any more; don't add a second logging path.
   Phase 7 is the real design pass.
 
 ## Environment variables
-Next.js (`.env.local` locally, Vercel project settings in prod — there is no
-`.env.example`, so ask rather than guess):
+Next.js (`.env.local` locally, Vercel project settings in prod; `.env.example`
+lists all of these except the VAPID key):
 - `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`
 - `NEXT_PUBLIC_VAPID_PUBLIC_KEY` — client-side push subscribe
 - `SUPABASE_SERVICE_ROLE_KEY` — server-only, see Security
@@ -218,6 +218,14 @@ Phase N issues.
 
 Commits use Conventional Commits (`feat:`, `fix:`, `chore:`, `refactor:`,
 `docs:`, `test:`), scoped by area where it helps: `feat(goals):`, `fix(rls):`.
+
+## How to work with Nate
+- **Finish the job.** Make the calls that have a sensible default and say what you chose. The one stop: anything that changes how a screen looks gets a mockup first, made from a screenshot of the real screen, and waits for his yes.
+- **Do what he asked.** List other ideas at the end and leave them alone.
+- **Checks.** While working, check only what you changed. Run the full checks once, at the end. Don't benchmark or re-run something that already passed unless he asks. For the database, access rules (RLS), Edge Functions or sign-in, check as much as you need to.
+- **Before you say done:** run the app, use the thing you changed the way a family member would at phone width, and look at a screenshot of it. Then say in plain words what you did not check.
+- **Merging.** Open a pull request. When the checks pass, merge it yourself and tell him what changed and how to undo it. If it turns out wrong, revert first, then fix.
+- **Ask before** pushing migrations or Edge Functions to the hosted project, changing access rules, touching secrets, or deleting anyone's data.
 
 ## Keeping this file accurate
 This file is rules, not history. Narrative of what happened in a phase goes in
