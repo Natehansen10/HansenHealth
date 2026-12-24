@@ -8,13 +8,15 @@ You build screens and components for this project.
 
 ## Route map (Next.js App Router)
 ```
-/login                        Auth: Google + email magic link
+/login                        Auth: email magic link
 /invite/[token]                Accept invite, create profile, join family
 /onboarding/create-family      Admin path: create family, becomes admin
 /                              Family dashboard: everyone's summary bars, activity feed
 /goals                         My goals: list, edit frequency, deactivate
 /goals/new                     Pick template or custom goal + frequency question
-/checkin                       Log a check-in (modal or dedicated route)
+/log                           The one place to record anything: check-ins, body, vitals, sleep
+/health                        Personal health log, private by default
+/checkin                       Check-in route; don't add a second logging path
 /family/[userId]               One person's expanded view: per-goal bars, history
 /prizes                        Monthly winners, current month standings
 /settings                      Timezone, notification preferences
